@@ -1,0 +1,2174 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PMMA 2026 — Plataforma de Simulados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ═══════════════════════════════════════════════════════════
+       RESET & VARIÁVEIS
+    ═══════════════════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:       #0d1b3e;
+      --navy-mid:   #1a2e5a;
+      --navy-soft:  #243a6e;
+      --navy-light: #2d4a8a;
+      --amber:      #e8a020;
+      --amber-lit:  #f5c14a;
+      --amber-pale: rgba(232,160,32,.12);
+      --cream:      #f5f3ee;
+      --white:      #ffffff;
+      --smoke:      #e8e4dc;
+      --green:      #1e8c5a;
+      --green-bg:   #d4f0e3;
+      --red:        #c0392b;
+      --red-bg:     #fde8e6;
+      --gray:       #8d9aaf;
+      --gray-bg:    #edf0f5;
+      --font-d: 'Sora', sans-serif;
+      --font-b: 'Source Serif 4', Georgia, serif;
+      --header-h: 72px;
+      --aside-w: 260px;
+      --r: 12px;
+      --r-sm: 8px;
+      --shadow-sm: 0 2px 8px rgba(13,27,62,.08);
+      --shadow-md: 0 4px 20px rgba(13,27,62,.13);
+      --shadow-lg: 0 8px 40px rgba(13,27,62,.22);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-d);
+      background: var(--cream);
+      color: var(--navy);
+      min-height: 100vh;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       TELA DE LOGIN
+    ═══════════════════════════════════════════════════════════ */
+    #login-screen {
+      min-height: 100vh;
+      display: flex;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Painel esquerdo decorativo */
+    .login-deco {
+      width: 46%;
+      background: var(--navy);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem;
+      overflow: hidden;
+    }
+
+    .login-deco::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,160,32,.18) 0%, transparent 70%);
+      top: -100px; left: -100px;
+    }
+
+    .login-deco::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(45,74,138,.35) 0%, transparent 70%);
+      bottom: -80px; right: -80px;
+    }
+
+    /* Grade geométrica sutil */
+    .login-deco-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .login-deco-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .deco-escudo {
+      width: 90px; height: 90px;
+      background: var(--amber);
+      clip-path: polygon(50% 0%, 100% 15%, 100% 70%, 50% 100%, 0% 70%, 0% 15%);
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--navy);
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(232,160,32,0); }
+      50%       { box-shadow: 0 0 40px 8px rgba(232,160,32,.3); }
+    }
+
+    .deco-sigla {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--amber);
+      letter-spacing: .12em;
+      line-height: 1;
+    }
+
+    .deco-nome {
+      font-size: .85rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.6);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-top: .35rem;
+    }
+
+    .deco-divider {
+      width: 48px; height: 2px;
+      background: var(--amber);
+      margin: 1.5rem auto;
+    }
+
+    .deco-desc {
+      font-size: .9rem;
+      color: rgba(255,255,255,.5);
+      line-height: 1.6;
+      max-width: 260px;
+    }
+
+    .deco-badges {
+      display: flex;
+      gap: .5rem;
+      justify-content: center;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .deco-badge {
+      font-size: .65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      padding: 4px 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(232,160,32,.35);
+      color: var(--amber);
+    }
+
+    /* Painel direito - formulário */
+    .login-form-panel {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      background: var(--cream);
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .login-welcome {
+      margin-bottom: 2.5rem;
+    }
+
+    .login-welcome h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .login-welcome h1 span {
+      color: var(--amber);
+    }
+
+    .login-welcome p {
+      font-size: .9rem;
+      color: var(--gray);
+      margin-top: .5rem;
+      line-height: 1.5;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--navy-mid);
+      margin-bottom: .5rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: .8rem 1rem;
+      border: 2px solid var(--smoke);
+      border-radius: var(--r-sm);
+      font-family: var(--font-d);
+      font-size: .95rem;
+      color: var(--navy);
+      background: var(--white);
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+
+    .form-group input:focus {
+      border-color: var(--navy-mid);
+      box-shadow: 0 0 0 3px rgba(26,46,90,.1);
+    }
+
+    .form-group input::placeholder { color: var(--gray); }
+
+    .login-error {
+      font-size: .8rem;
+      color: var(--red);
+      background: var(--red-bg);
+      padding: .6rem 1rem;
+      border-radius: var(--r-sm);
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .login-error.show { display: block; }
+
+    .btn-login {
+      width: 100%;
+      padding: .9rem;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: var(--r-sm);
+      font-family: var(--font-d);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-login::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,.08) 50%, transparent 60%);
+      transform: translateX(-100%);
+      transition: transform .4s;
+    }
+
+    .btn-login:hover { background: var(--navy-soft); transform: translateY(-1px); }
+    .btn-login:hover::after { transform: translateX(100%); }
+
+    .login-hint {
+      font-size: .75rem;
+      color: var(--gray);
+      text-align: center;
+      margin-top: 1.25rem;
+      line-height: 1.5;
+    }
+
+    .login-hint strong { color: var(--navy-mid); }
+
+    /* ═══════════════════════════════════════════════════════════
+       TELA DASHBOARD — SELEÇÃO DE SIMULADOS
+    ═══════════════════════════════════════════════════════════ */
+    #dashboard-screen {
+      min-height: 100vh;
+      display: none;
+      flex-direction: column;
+    }
+
+    /* Header do dashboard */
+    #dash-header {
+      background: var(--navy);
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      padding: 0 2rem;
+      gap: 1rem;
+      box-shadow: var(--shadow-lg);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .dash-brand {
+      display: flex;
+      align-items: baseline;
+      gap: .5rem;
+    }
+
+    .dash-sigla {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--amber);
+      letter-spacing: .1em;
+    }
+
+    .dash-title {
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .dash-sep {
+      width: 1px; height: 24px;
+      background: rgba(255,255,255,.2);
+      margin: 0 .5rem;
+    }
+
+    .dash-user-info {
+      font-size: .8rem;
+      color: rgba(255,255,255,.6);
+    }
+
+    .dash-user-info strong {
+      color: var(--amber);
+    }
+
+    .dash-logout {
+      margin-left: auto;
+      font-family: var(--font-d);
+      font-size: .78rem;
+      font-weight: 600;
+      padding: .45rem .9rem;
+      border: 1px solid rgba(255,255,255,.25);
+      background: transparent;
+      color: rgba(255,255,255,.7);
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .dash-logout:hover {
+      background: rgba(255,255,255,.1);
+      color: var(--white);
+    }
+
+    /* Body do dashboard */
+    .dash-body {
+      flex: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 3rem 2rem;
+    }
+
+    .dash-hero {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .dash-hero-tag {
+      display: inline-block;
+      background: var(--amber);
+      color: var(--navy);
+      font-size: .7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: .9rem;
+    }
+
+    .dash-hero h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .dash-hero h2 span { color: var(--amber); }
+
+    .dash-hero p {
+      font-size: 1rem;
+      color: var(--gray);
+      margin-top: .75rem;
+      line-height: 1.6;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Grid de simulados */
+    .simulados-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .simulado-card {
+      background: var(--white);
+      border-radius: var(--r);
+      box-shadow: var(--shadow-sm);
+      padding: 0;
+      overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+      cursor: default;
+      border: 2px solid transparent;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .simulado-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-banner {
+      padding: 1.6rem 1.75rem 1.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-banner::after {
+      content: '';
+      position: absolute;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.08);
+      right: -30px; top: -30px;
+    }
+
+    .card-num {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.6);
+      margin-bottom: .4rem;
+    }
+
+    .card-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.2;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-subtitle {
+      font-size: .78rem;
+      color: rgba(255,255,255,.65);
+      margin-top: .25rem;
+      font-weight: 400;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Cores dos cards */
+    .card-banner.fundamentos   { background: linear-gradient(135deg, #1a2e5a 0%, #243a6e 100%); }
+    .card-banner.consolidacao  { background: linear-gradient(135deg, #1e5a3a 0%, #1a6b45 100%); }
+    .card-banner.legislacoes   { background: linear-gradient(135deg, #6c2fa0 0%, #8e44ad 100%); }
+    .card-banner.especificos   { background: linear-gradient(135deg, #b7470a 0%, #d35400 100%); }
+
+    .card-body {
+      padding: 1.25rem 1.75rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-meta {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .meta-val {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .meta-lbl {
+      font-size: .65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--gray);
+    }
+
+    .card-temas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+
+    .tema-tag {
+      font-size: .68rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 20px;
+      background: var(--gray-bg);
+      color: var(--navy-mid);
+    }
+
+    .btn-fazer {
+      width: 100%;
+      padding: .75rem;
+      font-family: var(--font-d);
+      font-size: .9rem;
+      font-weight: 700;
+      border: none;
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      transition: opacity .2s, transform .15s;
+      letter-spacing: .03em;
+    }
+
+    .btn-fazer:hover { opacity: .88; transform: translateY(-1px); }
+
+    .btn-fazer.fundamentos  { background: #1a2e5a; color: var(--white); }
+    .btn-fazer.consolidacao { background: #1e5a3a; color: var(--white); }
+    .btn-fazer.legislacoes  { background: #6c2fa0; color: var(--white); }
+    .btn-fazer.especificos  { background: #b7470a; color: var(--white); }
+
+    .card-divider {
+      height: 1px;
+      background: var(--smoke);
+      margin: 0 1.75rem 1.25rem;
+    }
+
+    /* Banner informativo no fundo */
+    .dash-info-banner {
+      margin-top: 2.5rem;
+      background: var(--navy);
+      border-radius: var(--r);
+      padding: 1.25rem 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .dash-info-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .dash-info-text {
+      flex: 1;
+    }
+
+    .dash-info-text strong {
+      font-size: .9rem;
+      color: var(--amber);
+      display: block;
+      margin-bottom: .2rem;
+    }
+
+    .dash-info-text span {
+      font-size: .8rem;
+      color: rgba(255,255,255,.6);
+      line-height: 1.5;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       TELA DO SIMULADO
+    ═══════════════════════════════════════════════════════════ */
+    #simulado-screen {
+      display: none;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    #header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--header-h);
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0 1.5rem;
+      z-index: 100;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: baseline;
+      gap: .5rem;
+      flex-shrink: 0;
+    }
+
+    .brand-sigla {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--amber);
+      letter-spacing: .08em;
+    }
+
+    .brand-title {
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .header-back-btn {
+      font-family: var(--font-d);
+      font-size: .75rem;
+      font-weight: 600;
+      padding: .4rem .85rem;
+      border: 1px solid rgba(255,255,255,.25);
+      background: transparent;
+      color: rgba(255,255,255,.7);
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      transition: all .2s;
+      white-space: nowrap;
+    }
+
+    .header-back-btn:hover {
+      background: rgba(255,255,255,.1);
+      color: var(--white);
+    }
+
+    .progress-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .progress-labels {
+      display: flex;
+      gap: .9rem;
+      align-items: center;
+      font-size: .72rem;
+      color: rgba(255,255,255,.7);
+      flex-wrap: wrap;
+    }
+
+    .progress-labels strong { color: var(--white); }
+
+    .pct-badge {
+      margin-left: auto;
+      background: var(--amber);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: .72rem;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(255,255,255,.15);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--amber), var(--amber-lit));
+      border-radius: 4px;
+      transition: width .4s ease;
+    }
+
+    #main-content {
+      display: flex;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      gap: 1.5rem;
+      align-items: flex-start;
+      padding-top: calc(var(--header-h) + 1.5rem);
+    }
+
+    /* ASIDE */
+    #nav-aside {
+      width: var(--aside-w);
+      flex-shrink: 0;
+      position: sticky;
+      top: calc(var(--header-h) + 1.5rem);
+      background: var(--white);
+      border-radius: var(--r);
+      box-shadow: var(--shadow-md);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-height: calc(100vh - var(--header-h) - 3rem);
+      overflow-y: auto;
+    }
+
+    .nav-aside-title {
+      font-size: .7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--gray);
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .nav-btn {
+      aspect-ratio: 1;
+      border: none;
+      border-radius: var(--r-sm);
+      background: var(--gray-bg);
+      color: var(--navy-mid);
+      font-family: var(--font-d);
+      font-size: .72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+    }
+
+    .nav-btn:hover { background: var(--smoke); transform: scale(1.08); }
+    .nav-btn.respondida { background: var(--green); color: var(--white); }
+
+    .aside-stats {
+      display: flex;
+      gap: .6rem;
+    }
+
+    .aside-stat {
+      flex: 1;
+      background: var(--gray-bg);
+      border-radius: var(--r-sm);
+      padding: .55rem;
+      text-align: center;
+    }
+
+    .aside-stat-val {
+      display: block;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .aside-stat-lbl {
+      font-size: .62rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--gray);
+    }
+
+    .aside-finalize {
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+    }
+
+    .pending-msg {
+      font-size: .7rem;
+      color: var(--red);
+      text-align: center;
+      line-height: 1.4;
+      min-height: 1.8em;
+    }
+
+    /* QUESTÕES */
+    #questions-section { flex: 1; min-width: 0; }
+
+    #questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .question-card {
+      background: var(--white);
+      border-radius: var(--r);
+      box-shadow: var(--shadow-sm);
+      padding: 1.5rem;
+      border-left: 5px solid transparent;
+      transition: box-shadow .2s, border-color .2s;
+      scroll-margin-top: calc(var(--header-h) + 16px);
+    }
+
+    .question-card:hover { box-shadow: var(--shadow-md); }
+    .question-card.respondida { border-left-color: var(--green); }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      margin-bottom: .75rem;
+    }
+
+    .q-num {
+      font-size: .7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--white);
+      background: var(--navy-mid);
+      padding: 3px 9px;
+      border-radius: 20px;
+      flex-shrink: 0;
+    }
+
+    .q-disciplina {
+      font-size: .68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--amber);
+      background: var(--amber-pale);
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    .q-enunciado {
+      font-family: var(--font-b);
+      font-size: .98rem;
+      line-height: 1.7;
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+
+    .q-options {
+      display: flex;
+      gap: .75rem;
+      flex-wrap: wrap;
+    }
+
+    .q-opt-label {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .6rem 1.2rem;
+      border: 2px solid var(--smoke);
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+      font-size: .9rem;
+      font-weight: 600;
+      user-select: none;
+    }
+
+    .q-opt-label:hover {
+      border-color: var(--navy-soft);
+      background: var(--gray-bg);
+    }
+
+    .q-opt-label input[type="radio"] { display: none; }
+
+    .radio-dot {
+      width: 15px; height: 15px;
+      border-radius: 50%;
+      border: 2px solid var(--gray);
+      flex-shrink: 0;
+      transition: border-color .2s, background .2s;
+    }
+
+    .q-opt-label.selected {
+      border-color: var(--navy-mid);
+      background: rgba(26,46,90,.07);
+    }
+
+    .q-opt-label.selected .radio-dot {
+      background: var(--navy-mid);
+      border-color: var(--navy-mid);
+    }
+
+    .bottom-finalize {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: .5rem;
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: var(--white);
+      border-radius: var(--r);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       BOTÕES
+    ═══════════════════════════════════════════════════════════ */
+    .btn-finish, .btn-primary {
+      font-family: var(--font-d);
+      font-size: .88rem;
+      font-weight: 700;
+      padding: .72rem 1.4rem;
+      border-radius: var(--r-sm);
+      border: none;
+      cursor: pointer;
+      transition: opacity .2s, transform .15s, background .2s;
+      width: 100%;
+    }
+
+    .btn-finish { background: var(--navy); color: var(--white); }
+    .btn-finish:hover:not(:disabled) { background: var(--navy-soft); transform: translateY(-1px); }
+    .btn-finish:disabled { opacity: .45; cursor: not-allowed; }
+
+    .btn-primary { background: var(--navy); color: var(--white); width: auto; }
+    .btn-primary:hover { background: var(--navy-soft); transform: translateY(-1px); }
+
+    .btn-secondary {
+      font-family: var(--font-d);
+      font-size: .88rem;
+      font-weight: 600;
+      padding: .72rem 1.4rem;
+      border-radius: var(--r-sm);
+      border: 2px solid var(--navy-mid);
+      background: transparent;
+      color: var(--navy-mid);
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+
+    .btn-secondary:hover { background: var(--navy-mid); color: var(--white); }
+
+    .btn-danger {
+      font-family: var(--font-d);
+      font-size: .88rem;
+      font-weight: 700;
+      padding: .72rem 1.4rem;
+      border-radius: var(--r-sm);
+      border: none;
+      background: var(--red);
+      color: var(--white);
+      cursor: pointer;
+      transition: opacity .2s;
+    }
+
+    .btn-danger:hover { opacity: .85; }
+
+    /* ═══════════════════════════════════════════════════════════
+       MODAL
+    ═══════════════════════════════════════════════════════════ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(13,27,62,.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      padding: 1rem;
+    }
+
+    .modal-overlay.hidden { display: none; }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: var(--r);
+      box-shadow: var(--shadow-lg);
+      padding: 2.5rem 2rem;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      animation: pop-in .22s ease;
+    }
+
+    @keyframes pop-in {
+      from { transform: scale(.88); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+
+    .modal-icon { font-size: 2.2rem; margin-bottom: .6rem; }
+    .modal-box h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: .45rem; color: var(--navy); }
+    .modal-box p  { font-size: .88rem; color: #666; margin-bottom: 1.5rem; line-height: 1.5; }
+
+    .modal-actions {
+      display: flex;
+      gap: .7rem;
+      justify-content: center;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       TELA DE RESULTADO
+    ═══════════════════════════════════════════════════════════ */
+    .result-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--cream);
+      z-index: 200;
+      overflow-y: auto;
+      padding: 2rem 1rem;
+      display: none;
+    }
+
+    .result-inner {
+      max-width: 660px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .result-header { text-align: center; }
+
+    .result-badge {
+      display: inline-block;
+      background: var(--amber);
+      color: var(--navy);
+      font-size: .7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: .45rem;
+    }
+
+    .result-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .result-simulado-nome {
+      font-size: .85rem;
+      color: var(--gray);
+      margin-top: .3rem;
+    }
+
+    .result-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .7rem;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border-radius: var(--r);
+      box-shadow: var(--shadow-sm);
+      padding: 1.2rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .3rem;
+    }
+
+    .stat-num { font-size: 2.1rem; font-weight: 800; line-height: 1; }
+    .stat-lbl { font-size: .68rem; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--gray); }
+
+    .stat-card.total    .stat-num { color: var(--navy); }
+    .stat-card.acertos  .stat-num { color: var(--green); }
+    .stat-card.erros    .stat-num { color: var(--red); }
+    .stat-card.branco   .stat-num { color: var(--gray); }
+    .stat-card.nota     .stat-num { color: var(--amber); }
+    .stat-card.aproveit .stat-num { color: var(--navy-soft); }
+
+    .result-chart {
+      background: var(--white);
+      border-radius: var(--r);
+      box-shadow: var(--shadow-sm);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: .9rem;
+    }
+
+    .chart-row { display: flex; align-items: center; gap: .7rem; }
+
+    .chart-lbl { width: 70px; font-size: .78rem; font-weight: 600; color: var(--navy-mid); flex-shrink: 0; }
+
+    .chart-bar-track { flex: 1; height: 13px; background: var(--smoke); border-radius: 8px; overflow: hidden; }
+
+    .chart-bar { height: 100%; border-radius: 8px; width: 0%; transition: width .7s ease; }
+
+    .acertos-bar { background: var(--green); }
+    .erros-bar   { background: var(--red); }
+    .branco-bar  { background: var(--gray); }
+
+    .chart-pct { width: 36px; font-size: .76rem; font-weight: 700; text-align: right; flex-shrink: 0; }
+
+    .result-actions {
+      display: flex;
+      gap: .75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .result-actions .btn-secondary,
+    .result-actions .btn-primary {
+      padding: .75rem 1.75rem;
+    }
+
+    /* Botão especial — voltar ao dashboard */
+    .btn-dashboard {
+      font-family: var(--font-d);
+      font-size: .88rem;
+      font-weight: 700;
+      padding: .75rem 1.75rem;
+      border-radius: var(--r-sm);
+      border: none;
+      background: var(--amber);
+      color: var(--navy);
+      cursor: pointer;
+      transition: opacity .2s, transform .15s;
+    }
+
+    .btn-dashboard:hover { opacity: .88; transform: translateY(-1px); }
+
+    /* ═══════════════════════════════════════════════════════════
+       TELA DE REVISÃO
+    ═══════════════════════════════════════════════════════════ */
+    .review-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--cream);
+      z-index: 195;
+      overflow-y: auto;
+      padding: 1.5rem 1rem;
+      display: none;
+    }
+
+    .review-header {
+      max-width: 800px;
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .75rem;
+    }
+
+    .review-header h2 { font-size: 1.25rem; font-weight: 700; color: var(--navy); }
+
+    .review-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+
+    .review-list {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .review-card {
+      background: var(--white);
+      border-radius: var(--r);
+      box-shadow: var(--shadow-sm);
+      padding: 1.25rem 1.5rem;
+      border-left: 5px solid var(--smoke);
+    }
+
+    .review-card.acerto     { border-left-color: var(--green); }
+    .review-card.erro       { border-left-color: var(--red); }
+    .review-card.branco-card{ border-left-color: var(--gray); }
+
+    .review-card-header {
+      display: flex;
+      gap: .5rem;
+      align-items: center;
+      margin-bottom: .5rem;
+      flex-wrap: wrap;
+    }
+
+    .review-badge {
+      font-size: .66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    .review-badge.acerto      { background: var(--green-bg); color: var(--green); }
+    .review-badge.erro        { background: var(--red-bg);   color: var(--red); }
+    .review-badge.branco-card { background: var(--gray-bg);  color: var(--gray); }
+
+    .review-enunciado {
+      font-family: var(--font-b);
+      font-size: .9rem;
+      line-height: 1.65;
+      color: var(--navy);
+      margin-bottom: .6rem;
+    }
+
+    .review-respostas { display: flex; gap: 1.5rem; font-size: .78rem; flex-wrap: wrap; }
+    .review-resp { display: flex; gap: .3rem; align-items: center; }
+    .rv-lbl { color: var(--gray); font-weight: 600; }
+    .rv-val { font-weight: 700; }
+    .rv-val.acerto   { color: var(--green); }
+    .rv-val.erro     { color: var(--red); }
+    .rv-val.gabarito { color: var(--navy); }
+
+    /* Separador de disciplina */
+    .disciplina-sep {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: var(--r);
+      padding: .7rem 1.2rem;
+      font-size: .78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .disciplina-sep::before {
+      content: '';
+      display: inline-block;
+      width: 6px; height: 6px;
+      background: var(--amber);
+      border-radius: 50%;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       RESPONSIVO
+    ═══════════════════════════════════════════════════════════ */
+    @media (max-width: 860px) {
+      .login-deco { display: none; }
+      .login-form-panel { background: var(--navy); }
+      .login-box { background: var(--white); padding: 2.5rem 2rem; border-radius: var(--r); }
+      .simulados-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 900px) {
+      #nav-aside { display: none; }
+      .bottom-finalize { display: flex; }
+      #main-content { padding: 1rem; padding-top: calc(var(--header-h) + 1rem); }
+      .result-cards { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      :root { --header-h: 90px; }
+      #header { flex-direction: column; align-items: flex-start; height: auto; padding: .6rem 1rem; gap: .4rem; }
+      .progress-labels { font-size: .68rem; gap: .5rem; }
+      .question-card { padding: 1rem; }
+      .q-options { flex-direction: column; }
+      .result-cards { grid-template-columns: 1fr 1fr; }
+      .modal-actions { flex-direction: column; }
+      .modal-actions button { width: 100%; }
+      .dash-body { padding: 1.5rem 1rem; }
+      .dash-hero h2 { font-size: 1.6rem; }
+    }
+
+    /* Utilitário */
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     TELA 1 — LOGIN
+══════════════════════════════════════════════ -->
+<div id="login-screen">
+  <div class="login-deco">
+    <div class="login-deco-grid"></div>
+    <div class="login-deco-content">
+      <div class="deco-escudo">PM</div>
+      <div class="deco-sigla">PMMA</div>
+      <div class="deco-nome">Polícia Militar do Maranhão</div>
+      <div class="deco-divider"></div>
+      <p class="deco-desc">
+        Plataforma oficial de simulados para o Concurso PMMA 2026. Prepare-se com questões no padrão CEBRASPE.
+      </p>
+      <div class="deco-badges">
+        <span class="deco-badge">CEBRASPE</span>
+        <span class="deco-badge">Concurso 2026</span>
+        <span class="deco-badge">4 Módulos</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="login-form-panel">
+    <div class="login-box">
+      <div class="login-welcome">
+        <h1>Bem-vindo ao<br/><span>Simulado PMMA</span></h1>
+        <p>Acesse com suas credenciais para iniciar os simulados de preparação.</p>
+      </div>
+
+      <div class="form-group">
+        <label for="input-user">Usuário</label>
+        <input type="text" id="input-user" placeholder="Digite seu usuário" autocomplete="username" />
+      </div>
+
+      <div class="form-group">
+        <label for="input-pass">Senha</label>
+        <input type="password" id="input-pass" placeholder="Digite sua senha" autocomplete="current-password" />
+      </div>
+
+      <div class="login-error" id="login-error">
+        Usuário ou senha incorretos. Tente novamente.
+      </div>
+
+      <button class="btn-login" id="btn-login">Entrar na Plataforma</button>
+
+      <p class="login-hint">
+        Acesso de demonstração:<br/>
+        <strong>usuário:</strong> candidato &nbsp;|&nbsp; <strong>senha:</strong> pmma2026
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TELA 2 — DASHBOARD
+══════════════════════════════════════════════ -->
+<div id="dashboard-screen">
+  <header id="dash-header">
+    <div class="dash-brand">
+      <span class="dash-sigla">PMMA</span>
+      <span class="dash-title">Simulados 2026</span>
+    </div>
+    <div class="dash-sep"></div>
+    <span class="dash-user-info">Olá, <strong id="dash-username">candidato</strong></span>
+    <button class="dash-logout" id="btn-logout">Sair</button>
+  </header>
+
+  <div class="dash-body">
+    <div class="dash-hero">
+      <span class="dash-hero-tag">Concurso PMMA 2026</span>
+      <h2>Escolha seu <span>Simulado</span></h2>
+      <p>Quatro módulos temáticos no padrão CEBRASPE (Certo/Errado). Pontuação líquida: +1 acerto, −1 erro.</p>
+    </div>
+
+    <div class="simulados-grid" id="simulados-grid">
+      <!-- Cards gerados via JS -->
+    </div>
+
+    <div class="dash-info-banner">
+      <span class="dash-info-icon">⚡</span>
+      <div class="dash-info-text">
+        <strong>Sistema CEBRASPE — Pontuação Líquida</strong>
+        <span>Cada acerto vale +1 ponto. Cada erro desconta −1 ponto. Questão em branco não pontua. Fique atento!</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TELA 3 — SIMULADO (questões)
+══════════════════════════════════════════════ -->
+<div id="simulado-screen">
+  <header id="header">
+    <div class="header-brand">
+      <span class="brand-sigla">PMMA</span>
+      <span class="brand-title" id="header-sim-title">Simulado</span>
+    </div>
+    <button class="header-back-btn" id="btn-back-dash">← Módulos</button>
+    <div class="progress-wrap">
+      <div class="progress-labels">
+        <span id="lbl-respondidas">Respondidas: <strong>0</strong></span>
+        <span id="lbl-pendentes">Pendentes: <strong>40</strong></span>
+        <span id="lbl-total">Total: <strong>40</strong></span>
+        <span id="lbl-pct" class="pct-badge">0%</span>
+      </div>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <aside id="nav-aside">
+      <p class="nav-aside-title">Navegação Rápida</p>
+      <div id="nav-grid" class="nav-grid"></div>
+      <div class="aside-stats">
+        <div class="aside-stat">
+          <span class="aside-stat-val" id="as-respondidas">0</span>
+          <span class="aside-stat-lbl">Respondidas</span>
+        </div>
+        <div class="aside-stat">
+          <span class="aside-stat-val" id="as-pendentes">40</span>
+          <span class="aside-stat-lbl">Pendentes</span>
+        </div>
+      </div>
+      <div class="aside-finalize">
+        <p class="pending-msg" id="pending-msg-aside">Responda todas as questões para finalizar.</p>
+        <button id="btn-finish-aside" class="btn-finish" disabled>Finalizar Simulado</button>
+      </div>
+    </aside>
+
+    <section id="questions-section">
+      <div id="questions-list"></div>
+      <div class="bottom-finalize">
+        <p class="pending-msg" id="pending-msg-bottom"></p>
+        <button id="btn-finish-bottom" class="btn-finish" disabled>Finalizar Simulado</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Modal de confirmação -->
+<div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-icon">⚠️</div>
+    <h2>Finalizar Simulado?</h2>
+    <p>Após confirmar <strong>não será possível alterar</strong> suas respostas.</p>
+    <div class="modal-actions">
+      <button id="btn-modal-cancel" class="btn-secondary">Cancelar</button>
+      <button id="btn-modal-confirm" class="btn-danger">Finalizar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Tela de Resultado -->
+<div id="result-screen" class="result-screen">
+  <div class="result-inner">
+    <div class="result-header">
+      <div class="result-badge">RESULTADO FINAL</div>
+      <h1 class="result-title">Simulado PMMA 2026</h1>
+      <p class="result-simulado-nome" id="res-simulado-nome"></p>
+    </div>
+    <div class="result-cards">
+      <div class="stat-card total">
+        <span class="stat-num" id="res-total">0</span>
+        <span class="stat-lbl">Total</span>
+      </div>
+      <div class="stat-card acertos">
+        <span class="stat-num" id="res-acertos">0</span>
+        <span class="stat-lbl">Acertos</span>
+      </div>
+      <div class="stat-card erros">
+        <span class="stat-num" id="res-erros">0</span>
+        <span class="stat-lbl">Erros</span>
+      </div>
+      <div class="stat-card branco">
+        <span class="stat-num" id="res-branco">0</span>
+        <span class="stat-lbl">Em Branco</span>
+      </div>
+      <div class="stat-card nota">
+        <span class="stat-num" id="res-nota">0</span>
+        <span class="stat-lbl">Pontuação Líquida</span>
+      </div>
+      <div class="stat-card aproveit">
+        <span class="stat-num" id="res-aproveit">0%</span>
+        <span class="stat-lbl">Aproveitamento</span>
+      </div>
+    </div>
+    <div class="result-chart">
+      <div class="chart-row">
+        <span class="chart-lbl">Acertos</span>
+        <div class="chart-bar-track"><div class="chart-bar acertos-bar" id="chart-acertos"></div></div>
+        <span class="chart-pct" id="chart-acertos-pct">0%</span>
+      </div>
+      <div class="chart-row">
+        <span class="chart-lbl">Erros</span>
+        <div class="chart-bar-track"><div class="chart-bar erros-bar" id="chart-erros"></div></div>
+        <span class="chart-pct" id="chart-erros-pct">0%</span>
+      </div>
+      <div class="chart-row">
+        <span class="chart-lbl">Em Branco</span>
+        <div class="chart-bar-track"><div class="chart-bar branco-bar" id="chart-branco"></div></div>
+        <span class="chart-pct" id="chart-branco-pct">0%</span>
+      </div>
+    </div>
+    <div class="result-actions">
+      <button id="btn-review" class="btn-secondary">Ver Gabarito</button>
+      <button id="btn-restart" class="btn-primary">↺ Refazer</button>
+      <button id="btn-to-dashboard" class="btn-dashboard">← Escolher Simulado</button>
+    </div>
+  </div>
+</div>
+
+<!-- Tela de Revisão -->
+<div id="review-screen" class="review-screen">
+  <div class="review-header">
+    <h2>Gabarito — Simulado PMMA 2026</h2>
+    <div class="review-actions">
+      <button id="btn-back-result" class="btn-secondary">← Resultado</button>
+      <button id="btn-restart-review" class="btn-primary">↺ Refazer</button>
+      <button id="btn-review-to-dash" class="btn-dashboard">← Módulos</button>
+    </div>
+  </div>
+  <div id="review-list" class="review-list"></div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════
+   BANCOS DE QUESTÕES POR SIMULADO
+══════════════════════════════════════════════════════════ */
+
+const SIMULADOS = [
+  {
+    id: 'fundamentos',
+    titulo: 'Fundamentos',
+    subtitulo: 'Base teórica essencial',
+    cor: 'fundamentos',
+    questoes: 40,
+    tempo: '60 min',
+    temas: ['Língua Portuguesa','Matemática','Raciocínio Lógico','Informática'],
+    banco: [
+      { id:1, disciplina:"Língua Portuguesa", pergunta:"De acordo com a norma-padrão, a leitura contribui para o desenvolvimento do pensamento crítico.", correta:"Certo" },
+      { id:2, disciplina:"Língua Portuguesa", pergunta:"Infere-se do contexto que apenas a leitura é capaz de ampliar o conhecimento humano.", correta:"Errado" },
+      { id:3, disciplina:"Língua Portuguesa", pergunta:"Na expressão 'Além disso', o conectivo introduz uma ideia de adição ao raciocínio anterior.", correta:"Certo" },
+      { id:4, disciplina:"Língua Portuguesa", pergunta:"O objetivo principal de um texto dissertativo-argumentativo é narrar acontecimentos de forma cronológica.", correta:"Errado" },
+      { id:5, disciplina:"Língua Portuguesa", pergunta:"Na frase 'Os candidatos chegaram cedo ao local da prova', o verbo concorda adequadamente com o sujeito.", correta:"Certo" },
+      { id:6, disciplina:"Língua Portuguesa", pergunta:"Em 'Assisti ao documentário ontem', o emprego da preposição está de acordo com a norma-padrão.", correta:"Certo" },
+      { id:7, disciplina:"Língua Portuguesa", pergunta:"Na frase 'Entreguei o relatório à diretora', o uso do acento indicativo de crase está correto.", correta:"Certo" },
+      { id:8, disciplina:"Língua Portuguesa", pergunta:"A palavra 'lâmpada' recebe acento gráfico por ser uma proparoxítona.", correta:"Certo" },
+      { id:9, disciplina:"Língua Portuguesa", pergunta:"Na frase 'Não me informaram sobre a alteração do horário', ocorre caso de próclise obrigatória.", correta:"Certo" },
+      { id:10, disciplina:"Língua Portuguesa", pergunta:"A substituição de 'porque' por 'pois' em 'Não compareceu porque estava doente' preserva a correção gramatical e o sentido.", correta:"Certo" },
+      { id:11, disciplina:"Matemática e Raciocínio Lógico", pergunta:"A razão entre 18 e 6 é igual a 3.", correta:"Certo" },
+      { id:12, disciplina:"Matemática e Raciocínio Lógico", pergunta:"Se 4 cadernos custam R$ 32,00, então 10 cadernos custarão R$ 80,00, considerando proporcionalidade direta.", correta:"Certo" },
+      { id:13, disciplina:"Matemática e Raciocínio Lógico", pergunta:"Se 12 operários realizam uma obra em 15 dias, então 24 operários realizarão a mesma obra em 7,5 dias, mantendo o mesmo ritmo.", correta:"Certo" },
+      { id:14, disciplina:"Matemática e Raciocínio Lógico", pergunta:"25% de 800 corresponde a 250.", correta:"Errado" },
+      { id:15, disciplina:"Matemática e Raciocínio Lógico", pergunta:"Um produto que custa R$ 500,00 e recebe aumento de 10% passará a custar R$ 550,00.", correta:"Certo" },
+      { id:16, disciplina:"Matemática e Raciocínio Lógico", pergunta:"Aplicando juros simples de 2% ao mês sobre um capital de R$ 1.000,00 durante 5 meses, obtém-se R$ 100,00 de juros.", correta:"Certo" },
+      { id:17, disciplina:"Matemática e Raciocínio Lógico", pergunta:"Se A = {1,2,3} e B = {3,4,5}, então A ∩ B = {3}.", correta:"Certo" },
+      { id:18, disciplina:"Matemática e Raciocínio Lógico", pergunta:"A frase 'Brasília é a capital do Brasil' constitui uma proposição lógica verdadeira.", correta:"Certo" },
+      { id:19, disciplina:"Matemática e Raciocínio Lógico", pergunta:"Na lógica proposicional, a conjunção (E) será verdadeira quando pelo menos uma das proposições for verdadeira.", correta:"Errado" },
+      { id:20, disciplina:"Matemática e Raciocínio Lógico", pergunta:"Na condicional 'Se p então q', a única situação em que a proposição composta é falsa ocorre quando p é verdadeira e q é falsa.", correta:"Certo" },
+      { id:21, disciplina:"Informática", pergunta:"Hardware corresponde à parte física do computador.", correta:"Certo" },
+      { id:22, disciplina:"Informática", pergunta:"A memória RAM é um dispositivo de armazenamento permanente de dados.", correta:"Errado" },
+      { id:23, disciplina:"Informática", pergunta:"O sistema operacional Windows é um software de sistema.", correta:"Certo" },
+      { id:24, disciplina:"Informática", pergunta:"O atalho Ctrl + C é utilizado para copiar arquivos ou textos selecionados.", correta:"Certo" },
+      { id:25, disciplina:"Informática", pergunta:"Arquivos com extensão .pdf normalmente correspondem a documentos em formato PDF.", correta:"Certo" },
+      { id:26, disciplina:"Informática", pergunta:"O protocolo HTTPS oferece maior segurança na transmissão de dados do que o protocolo HTTP.", correta:"Certo" },
+      { id:27, disciplina:"Informática", pergunta:"Download consiste no envio de arquivos do computador do usuário para um servidor remoto.", correta:"Errado" },
+      { id:28, disciplina:"Informática", pergunta:"A navegação anônima impede completamente que provedores de internet e sites monitorem atividades do usuário.", correta:"Errado" },
+      { id:29, disciplina:"Informática", pergunta:"Cookies podem ser utilizados pelos sites para armazenar preferências do usuário.", correta:"Certo" },
+      { id:30, disciplina:"Informática", pergunta:"No correio eletrônico, o campo CCO permite ocultar determinados destinatários dos demais receptores da mensagem.", correta:"Certo" },
+      { id:31, disciplina:"Raciocínio Lógico", pergunta:"A negação de 'Todos os policiais são dedicados' é 'Nenhum policial é dedicado'.", correta:"Errado" },
+      { id:32, disciplina:"Raciocínio Lógico", pergunta:"Se 'p ou q' é verdadeiro e 'p' é falso, então 'q' deve ser verdadeiro.", correta:"Certo" },
+      { id:33, disciplina:"Raciocínio Lógico", pergunta:"A proposição 'Se chove, então a rua molha' é logicamente equivalente à sua contrapositiva 'Se a rua não molha, então não chove'.", correta:"Certo" },
+      { id:34, disciplina:"Raciocínio Lógico", pergunta:"Uma sequência que inicia em 2 e multiplica por 3 a cada termo produz: 2, 6, 18, 54, 162.", correta:"Certo" },
+      { id:35, disciplina:"Raciocínio Lógico", pergunta:"Se João é mais alto que Maria e Maria é mais alta que Pedro, então João é mais baixo que Pedro.", correta:"Errado" },
+      { id:36, disciplina:"Raciocínio Lógico", pergunta:"A disjunção exclusiva (ou exclusivo) é verdadeira apenas quando ambas as proposições têm valores lógicos diferentes.", correta:"Certo" },
+      { id:37, disciplina:"Raciocínio Lógico", pergunta:"Numa prova com 20 questões, acertando 15 e errando 5, a taxa de acerto é de 75%.", correta:"Certo" },
+      { id:38, disciplina:"Raciocínio Lógico", pergunta:"O bicondicional 'p se e somente se q' é verdadeiro quando p e q possuem valores lógicos iguais.", correta:"Certo" },
+      { id:39, disciplina:"Raciocínio Lógico", pergunta:"Um conjunto com 3 elementos possui exatamente 8 subconjuntos possíveis.", correta:"Certo" },
+      { id:40, disciplina:"Raciocínio Lógico", pergunta:"Na negação de 'Existe um número par que não é divisível por 2', obtemos 'Todo número par é divisível por 2'.", correta:"Certo" }
+    ]
+  },
+  {
+    id: 'consolidacao',
+    titulo: 'Consolidação',
+    subtitulo: 'Fixação de conteúdo',
+    cor: 'consolidacao',
+    questoes: 40,
+    tempo: '60 min',
+    temas: ['Direito Constitucional','Direito Penal','Direito Administrativo','Atualidades'],
+    banco: [
+      { id:101, disciplina:"Direito Constitucional", pergunta:"A soberania constitui um dos fundamentos da República Federativa do Brasil.", correta:"Certo" },
+      { id:102, disciplina:"Direito Constitucional", pergunta:"O pluralismo político está previsto entre os fundamentos do Estado brasileiro.", correta:"Certo" },
+      { id:103, disciplina:"Direito Constitucional", pergunta:"Todo poder emana do povo, que o exerce apenas por meio de representantes eleitos.", correta:"Errado" },
+      { id:104, disciplina:"Direito Constitucional", pergunta:"São Poderes da União o Legislativo, o Executivo e o Judiciário, independentes e harmônicos entre si.", correta:"Certo" },
+      { id:105, disciplina:"Direito Constitucional", pergunta:"Constitui objetivo fundamental da República Federativa do Brasil erradicar a pobreza e reduzir as desigualdades sociais e regionais.", correta:"Certo" },
+      { id:106, disciplina:"Direito Constitucional", pergunta:"A prevalência dos direitos humanos é um princípio que rege as relações internacionais do Brasil.", correta:"Certo" },
+      { id:107, disciplina:"Direito Constitucional", pergunta:"A Constituição assegura a livre manifestação do pensamento, sendo permitido o anonimato.", correta:"Errado" },
+      { id:108, disciplina:"Direito Constitucional", pergunta:"A casa é asilo inviolável do indivíduo, podendo nela ingressar sem consentimento do morador apenas nas hipóteses previstas constitucionalmente.", correta:"Certo" },
+      { id:109, disciplina:"Direito Constitucional", pergunta:"O habeas corpus é cabível para proteger o direito de locomoção contra ilegalidade ou abuso de poder.", correta:"Certo" },
+      { id:110, disciplina:"Direito Constitucional", pergunta:"Ninguém será considerado culpado até o trânsito em julgado de sentença penal condenatória.", correta:"Certo" },
+      { id:111, disciplina:"Direito Penal", pergunta:"O princípio da legalidade no Direito Penal exige que não há crime sem lei anterior que o defina.", correta:"Certo" },
+      { id:112, disciplina:"Direito Penal", pergunta:"A tentativa ocorre quando o agente inicia a execução do crime mas não o consuma por circunstâncias alheias à sua vontade.", correta:"Certo" },
+      { id:113, disciplina:"Direito Penal", pergunta:"A legítima defesa exige moderação nos meios empregados para repelir a injusta agressão.", correta:"Certo" },
+      { id:114, disciplina:"Direito Penal", pergunta:"O estado de necessidade pode ser invocado mesmo quando o agente provocou a situação de perigo voluntariamente.", correta:"Errado" },
+      { id:115, disciplina:"Direito Penal", pergunta:"Crimes hediondos são insuscetíveis de anistia, graça ou indulto.", correta:"Certo" },
+      { id:116, disciplina:"Direito Penal", pergunta:"O concurso de pessoas exige pluralidade de agentes e relevância causal das condutas.", correta:"Certo" },
+      { id:117, disciplina:"Direito Penal", pergunta:"A ação penal pública incondicionada depende de representação do ofendido para ser iniciada.", correta:"Errado" },
+      { id:118, disciplina:"Direito Penal", pergunta:"O dolo eventual ocorre quando o agente assume o risco de produzir o resultado lesivo.", correta:"Certo" },
+      { id:119, disciplina:"Direito Penal", pergunta:"Crimes culposos são punidos somente quando expressamente previstos em lei.", correta:"Certo" },
+      { id:120, disciplina:"Direito Penal", pergunta:"A reincidência consiste na prática de novo crime após o agente ter sido condenado definitivamente por crime anterior.", correta:"Certo" },
+      { id:121, disciplina:"Direito Administrativo", pergunta:"A legalidade, impessoalidade, moralidade, publicidade e eficiência são princípios constitucionais da Administração Pública.", correta:"Certo" },
+      { id:122, disciplina:"Direito Administrativo", pergunta:"O princípio da impessoalidade veda que o agente público pratique atos visando a beneficiar ou prejudicar pessoas determinadas.", correta:"Certo" },
+      { id:123, disciplina:"Direito Administrativo", pergunta:"O ato administrativo vinculado permite à autoridade margem de escolha quanto à conveniência e oportunidade.", correta:"Errado" },
+      { id:124, disciplina:"Direito Administrativo", pergunta:"A autotutela administrativa permite que a Administração anule seus próprios atos ilegais e revogue os inconvenientes.", correta:"Certo" },
+      { id:125, disciplina:"Direito Administrativo", pergunta:"Os servidores públicos são estáveis após três anos de efetivo exercício no cargo.", correta:"Certo" },
+      { id:126, disciplina:"Direito Administrativo", pergunta:"O poder disciplinar confere à Administração competência para punir internamente seus agentes por infrações funcionais.", correta:"Certo" },
+      { id:127, disciplina:"Direito Administrativo", pergunta:"A licitação pública é dispensável em qualquer contrato celebrado pela Administração.", correta:"Errado" },
+      { id:128, disciplina:"Direito Administrativo", pergunta:"O mandado de segurança protege direito líquido e certo não amparado por habeas corpus.", correta:"Certo" },
+      { id:129, disciplina:"Direito Administrativo", pergunta:"Os bens públicos de uso comum do povo podem ser alienados livremente pelo Poder Público.", correta:"Errado" },
+      { id:130, disciplina:"Direito Administrativo", pergunta:"A responsabilidade civil do Estado por danos causados por seus agentes é objetiva.", correta:"Certo" },
+      { id:131, disciplina:"Atualidades", pergunta:"A Inteligência Artificial tem sido amplamente utilizada para otimizar o policiamento preditivo em grandes cidades.", correta:"Certo" },
+      { id:132, disciplina:"Atualidades", pergunta:"O Brasil é signatário do Acordo de Paris, comprometendo-se com metas de redução de emissões de carbono.", correta:"Certo" },
+      { id:133, disciplina:"Atualidades", pergunta:"O 5G é uma tecnologia de comunicação que substitui completamente o Wi-Fi nas residências.", correta:"Errado" },
+      { id:134, disciplina:"Atualidades", pergunta:"O aquecimento global é um fenômeno amplamente reconhecido pela comunidade científica internacional.", correta:"Certo" },
+      { id:135, disciplina:"Atualidades", pergunta:"A LGPD (Lei Geral de Proteção de Dados) regulamenta o tratamento de dados pessoais no Brasil.", correta:"Certo" },
+      { id:136, disciplina:"Atualidades", pergunta:"O Maranhão integra a região do MATOPIBA, importante polo do agronegócio brasileiro.", correta:"Certo" },
+      { id:137, disciplina:"Atualidades", pergunta:"A ONU foi fundada em 1945 com o objetivo principal de manter a paz e a segurança internacionais.", correta:"Certo" },
+      { id:138, disciplina:"Atualidades", pergunta:"Deepfake é uma tecnologia de inteligência artificial usada para criar conteúdo audiovisual falso altamente realista.", correta:"Certo" },
+      { id:139, disciplina:"Atualidades", pergunta:"O índice IPCA mede exclusivamente a variação do preço dos combustíveis no Brasil.", correta:"Errado" },
+      { id:140, disciplina:"Atualidades", pergunta:"A segurança cibernética tornou-se uma prioridade estratégica para governos e organizações em todo o mundo.", correta:"Certo" }
+    ]
+  },
+  {
+    id: 'legislacoes',
+    titulo: 'Legislações Especiais',
+    subtitulo: 'Leis aplicadas ao PM',
+    cor: 'legislacoes',
+    questoes: 40,
+    tempo: '60 min',
+    temas: ['Lei Maria da Penha','ECA','Estatuto do Idoso','Lei de Drogas','Desarmamento'],
+    banco: [
+      { id:201, disciplina:"Lei Maria da Penha", pergunta:"A Lei Maria da Penha aplica-se exclusivamente às mulheres casadas que sofram violência praticada pelo cônjuge.", correta:"Errado" },
+      { id:202, disciplina:"Lei Maria da Penha", pergunta:"A violência psicológica contra a mulher está entre as formas de violência doméstica previstas na Lei 11.340/2006.", correta:"Certo" },
+      { id:203, disciplina:"Lei Maria da Penha", pergunta:"As medidas protetivas de urgência podem ser concedidas pelo juiz em até 48 horas.", correta:"Certo" },
+      { id:204, disciplina:"Lei Maria da Penha", pergunta:"A violência patrimonial consiste na retenção, subtração ou destruição de bens, valores e direitos da vítima.", correta:"Certo" },
+      { id:205, disciplina:"Lei Maria da Penha", pergunta:"A Lei Maria da Penha admite a aplicação da Lei dos Juizados Especiais Criminais para os crimes nela previstos.", correta:"Errado" },
+      { id:206, disciplina:"Lei Maria da Penha", pergunta:"O afastamento do agressor do lar é uma medida protetiva que pode ser aplicada de ofício pelo juiz.", correta:"Certo" },
+      { id:207, disciplina:"Lei Maria da Penha", pergunta:"A violência moral abrange condutas como calúnia, difamação e injúria praticadas contra a mulher no âmbito doméstico.", correta:"Certo" },
+      { id:208, disciplina:"Lei Maria da Penha", pergunta:"Nos crimes de violência doméstica, a ação penal é pública condicionada à representação da vítima.", correta:"Errado" },
+      { id:209, disciplina:"Lei Maria da Penha", pergunta:"A relação íntima de afeto independe de coabitação para caracterizar o âmbito de aplicação da Lei Maria da Penha.", correta:"Certo" },
+      { id:210, disciplina:"Lei Maria da Penha", pergunta:"A Lei 11.340/2006 cria os Juizados de Violência Doméstica e Familiar contra a Mulher.", correta:"Certo" },
+      { id:211, disciplina:"ECA", pergunta:"Considera-se criança, para os efeitos do ECA, a pessoa até doze anos de idade incompletos.", correta:"Certo" },
+      { id:212, disciplina:"ECA", pergunta:"Adolescente é a pessoa entre doze e dezoito anos de idade, podendo o ECA aplicar-se excepcionalmente até os vinte e um anos.", correta:"Certo" },
+      { id:213, disciplina:"ECA", pergunta:"O ato infracional praticado por criança sujeita-se às mesmas sanções penais aplicadas aos adultos.", correta:"Errado" },
+      { id:214, disciplina:"ECA", pergunta:"A internação é a medida socioeducativa mais grave prevista no ECA e deve obedecer aos princípios da brevidade e excepcionalidade.", correta:"Certo" },
+      { id:215, disciplina:"ECA", pergunta:"O princípio da proteção integral estabelece que a criança e o adolescente são sujeitos de direitos.", correta:"Certo" },
+      { id:216, disciplina:"ECA", pergunta:"A advertência é a medida socioeducativa mais leve prevista no ECA.", correta:"Certo" },
+      { id:217, disciplina:"ECA", pergunta:"O ECA prevê a possibilidade de internação do adolescente infrator por prazo indeterminado.", correta:"Errado" },
+      { id:218, disciplina:"ECA", pergunta:"A prioridade absoluta na proteção dos direitos da criança e do adolescente é princípio constitucional consagrado.", correta:"Certo" },
+      { id:219, disciplina:"ECA", pergunta:"Cabe ao Conselho Tutelar atender crianças e adolescentes em situação de risco e aplicar as medidas de proteção.", correta:"Certo" },
+      { id:220, disciplina:"ECA", pergunta:"A liberdade assistida é medida socioeducativa que implica necessariamente privação de liberdade do adolescente.", correta:"Errado" },
+      { id:221, disciplina:"Estatuto do Idoso", pergunta:"É considerada idosa, para fins do Estatuto do Idoso, a pessoa com sessenta anos ou mais.", correta:"Certo" },
+      { id:222, disciplina:"Estatuto do Idoso", pergunta:"O abandono de idoso em hospitais ou estabelecimentos de saúde é crime previsto no Estatuto do Idoso.", correta:"Certo" },
+      { id:223, disciplina:"Estatuto do Idoso", pergunta:"O Estatuto do Idoso garante transporte coletivo urbano gratuito às pessoas com 60 anos ou mais.", correta:"Certo" },
+      { id:224, disciplina:"Estatuto do Idoso", pergunta:"A discriminação de idoso em razão da idade é conduta não prevista como crime no Estatuto do Idoso.", correta:"Errado" },
+      { id:225, disciplina:"Estatuto do Idoso", pergunta:"É vedada a discriminação por idade nos planos de saúde em relação ao idoso.", correta:"Certo" },
+      { id:226, disciplina:"Lei de Drogas", pergunta:"A Lei 11.343/2006 diferencia o usuário de drogas do traficante, estabelecendo tratamentos distintos para cada caso.", correta:"Certo" },
+      { id:227, disciplina:"Lei de Drogas", pergunta:"O usuário de drogas pode ser condenado à pena privativa de liberdade conforme a Lei 11.343/2006.", correta:"Errado" },
+      { id:228, disciplina:"Lei de Drogas", pergunta:"O tráfico de drogas é considerado crime equiparado a hediondo pela Constituição Federal.", correta:"Certo" },
+      { id:229, disciplina:"Lei de Drogas", pergunta:"A associação para o tráfico exige a reunião de duas ou mais pessoas com fim de praticar crimes relacionados às drogas.", correta:"Certo" },
+      { id:230, disciplina:"Lei de Drogas", pergunta:"A pena prevista para o tráfico de drogas no Brasil varia de 5 a 15 anos de reclusão.", correta:"Certo" },
+      { id:231, disciplina:"Estatuto do Desarmamento", pergunta:"A posse irregular de arma de fogo é caracterizada pelo porte fora da residência ou local de trabalho.", correta:"Errado" },
+      { id:232, disciplina:"Estatuto do Desarmamento", pergunta:"O porte ilegal de arma de fogo configura crime punível com reclusão.", correta:"Certo" },
+      { id:233, disciplina:"Estatuto do Desarmamento", pergunta:"O registro de arma de fogo é obrigatório e deve ser renovado periodicamente.", correta:"Certo" },
+      { id:234, disciplina:"Estatuto do Desarmamento", pergunta:"O tráfico internacional de arma de fogo é crime mais grave do que o comércio ilegal interno.", correta:"Certo" },
+      { id:235, disciplina:"Estatuto do Desarmamento", pergunta:"O disparo de arma de fogo em local habitado ou em vias públicas é crime previsto no Estatuto do Desarmamento.", correta:"Certo" },
+      { id:236, disciplina:"Abuso de Autoridade", pergunta:"A Lei de Abuso de Autoridade exige dolo específico para a configuração dos crimes nela previstos.", correta:"Certo" },
+      { id:237, disciplina:"Abuso de Autoridade", pergunta:"A decretação de prisão em manifesta ausência de fundamento legal pode configurar crime de abuso de autoridade.", correta:"Certo" },
+      { id:238, disciplina:"Abuso de Autoridade", pergunta:"O erro involuntário do agente público na aplicação da lei caracteriza, por si só, crime de abuso de autoridade.", correta:"Errado" },
+      { id:239, disciplina:"Abuso de Autoridade", pergunta:"A Lei 13.869/2019 prevê sanções de natureza penal, civil e administrativa para o agente que praticar abuso de autoridade.", correta:"Certo" },
+      { id:240, disciplina:"Abuso de Autoridade", pergunta:"Negar ao preso o direito de constituir advogado pode configurar crime de abuso de autoridade.", correta:"Certo" }
+    ]
+  },
+  {
+    id: 'especificos',
+    titulo: 'Específicos PMMA',
+    subtitulo: 'Conteúdo da corporação',
+    cor: 'especificos',
+    questoes: 40,
+    tempo: '60 min',
+    temas: ['História do MA','Geografia do MA','Legislação Militar','Ética Policial'],
+    banco: [
+      { id:301, disciplina:"História do Maranhão", pergunta:"São Luís é a única capital brasileira fundada por franceses.", correta:"Certo" },
+      { id:302, disciplina:"História do Maranhão", pergunta:"A cidade de São Luís foi fundada em 1612 pelos franceses Daniel de La Touche e François de Razilly.", correta:"Certo" },
+      { id:303, disciplina:"História do Maranhão", pergunta:"Os portugueses expulsaram os franceses do Maranhão em 1615, sob o comando de Jerônimo de Albuquerque.", correta:"Certo" },
+      { id:304, disciplina:"História do Maranhão", pergunta:"A Balaiada foi uma revolta popular ocorrida no Maranhão entre 1838 e 1841.", correta:"Certo" },
+      { id:305, disciplina:"História do Maranhão", pergunta:"O nome 'Balaiada' originou-se porque um dos líderes da revolta era fabricante de balaios.", correta:"Certo" },
+      { id:306, disciplina:"História do Maranhão", pergunta:"A Balaiada foi liderada exclusivamente por escravizados em busca de liberdade.", correta:"Errado" },
+      { id:307, disciplina:"História do Maranhão", pergunta:"Cosme Bento foi um importante líder negro na Balaiada, comandando um grupo de escravizados fugidos.", correta:"Certo" },
+      { id:308, disciplina:"História do Maranhão", pergunta:"O Maranhão foi inicialmente criado como Estado separado do Estado do Brasil para facilitar a administração colonial.", correta:"Certo" },
+      { id:309, disciplina:"História do Maranhão", pergunta:"A Balaiada teve como uma de suas causas a crise da produção algodoeira no Maranhão.", correta:"Certo" },
+      { id:310, disciplina:"História do Maranhão", pergunta:"Os franceses nomearam a cidade de São Luís em homenagem ao rei Luís XIII da França.", correta:"Certo" },
+      { id:311, disciplina:"Geografia do Maranhão", pergunta:"O Maranhão pertence à região Nordeste do Brasil.", correta:"Certo" },
+      { id:312, disciplina:"Geografia do Maranhão", pergunta:"O babaçu é a principal espécie vegetal da Mata dos Cocais, bioma típico do Maranhão.", correta:"Certo" },
+      { id:313, disciplina:"Geografia do Maranhão", pergunta:"O Maranhão faz fronteira com os estados do Pará, Tocantins, Piauí e possui litoral banhado pelo Oceano Atlântico.", correta:"Certo" },
+      { id:314, disciplina:"Geografia do Maranhão", pergunta:"O Porto do Itaqui, localizado em São Luís, é um dos mais importantes do Brasil.", correta:"Certo" },
+      { id:315, disciplina:"Geografia do Maranhão", pergunta:"O Maranhão possui apenas o bioma Cerrado em seu território.", correta:"Errado" },
+      { id:316, disciplina:"Geografia do Maranhão", pergunta:"O Rio Mearim é um dos principais rios do Maranhão.", correta:"Certo" },
+      { id:317, disciplina:"Geografia do Maranhão", pergunta:"A estação chuvosa no Maranhão ocorre predominantemente entre os meses de janeiro e junho.", correta:"Certo" },
+      { id:318, disciplina:"Geografia do Maranhão", pergunta:"A Chapada das Mesas é um importante parque nacional localizado no sul do Maranhão.", correta:"Certo" },
+      { id:319, disciplina:"Geografia do Maranhão", pergunta:"O Maranhão é considerado um estado de transição entre os biomas Amazônia, Cerrado e Mata dos Cocais.", correta:"Certo" },
+      { id:320, disciplina:"Geografia do Maranhão", pergunta:"A soja é um dos principais produtos do agronegócio maranhense, especialmente na região do MATOPIBA.", correta:"Certo" },
+      { id:321, disciplina:"Legislação Militar", pergunta:"A hierarquia e a disciplina são as bases fundamentais da Polícia Militar do Maranhão.", correta:"Certo" },
+      { id:322, disciplina:"Legislação Militar", pergunta:"O Coronel é o posto mais elevado entre os oficiais da Polícia Militar.", correta:"Certo" },
+      { id:323, disciplina:"Legislação Militar", pergunta:"O Soldado é o posto de menor graduação entre as praças da Polícia Militar.", correta:"Certo" },
+      { id:324, disciplina:"Legislação Militar", pergunta:"A transgressão disciplinar pode gerar apenas advertência verbal, não sendo possível aplicar outras sanções.", correta:"Errado" },
+      { id:325, disciplina:"Legislação Militar", pergunta:"O Estatuto dos Policiais Militares regula os direitos, deveres, hierarquia e disciplina dos integrantes da PMMA.", correta:"Certo" },
+      { id:326, disciplina:"Legislação Militar", pergunta:"A obediência a ordens manifestamente ilegais constitui dever do policial militar.", correta:"Errado" },
+      { id:327, disciplina:"Legislação Militar", pergunta:"Tenente é um posto de oficial da Polícia Militar.", correta:"Certo" },
+      { id:328, disciplina:"Legislação Militar", pergunta:"O policial militar em serviço é considerado funcionário público para efeitos penais.", correta:"Certo" },
+      { id:329, disciplina:"Legislação Militar", pergunta:"Sargento é uma graduação pertencente ao quadro de praças da Polícia Militar.", correta:"Certo" },
+      { id:330, disciplina:"Legislação Militar", pergunta:"A disciplina militar exige o cumprimento rigoroso das leis, regulamentos e ordens legais.", correta:"Certo" },
+      { id:331, disciplina:"Ética Policial", pergunta:"O policial militar deve agir com impessoalidade no exercício de suas funções, tratando todos os cidadãos com igualdade.", correta:"Certo" },
+      { id:332, disciplina:"Ética Policial", pergunta:"A corrupção policial pode ser tolerada em situações excepcionais previstas no regulamento da corporação.", correta:"Errado" },
+      { id:333, disciplina:"Ética Policial", pergunta:"O uso da força pelo policial militar deve ser proporcional à ameaça e orientado pelos princípios da necessidade e moderação.", correta:"Certo" },
+      { id:334, disciplina:"Ética Policial", pergunta:"O respeito aos direitos humanos é um princípio que deve guiar a atuação do policial militar.", correta:"Certo" },
+      { id:335, disciplina:"Ética Policial", pergunta:"O policial militar pode desacatar a autoridade superior quando discordar de uma ordem legal.", correta:"Errado" },
+      { id:336, disciplina:"Ética Policial", pergunta:"A legalidade, moralidade e eficiência são princípios que regem a Administração Pública e, por extensão, a atuação policial.", correta:"Certo" },
+      { id:337, disciplina:"Ética Policial", pergunta:"O policial militar deve prestar contas de suas ações à sociedade, em observância ao princípio da transparência.", correta:"Certo" },
+      { id:338, disciplina:"Ética Policial", pergunta:"O policiamento comunitário visa aproximar a polícia da comunidade para prevenir crimes de forma colaborativa.", correta:"Certo" },
+      { id:339, disciplina:"Ética Policial", pergunta:"A omissão do policial diante de uma situação de flagrante delito pode configurar infração disciplinar.", correta:"Certo" },
+      { id:340, disciplina:"Ética Policial", pergunta:"A honestidade e a integridade são valores dispensáveis para o policial que atua em operações de alto risco.", correta:"Errado" }
+    ]
+  }
+];
+
+/* ══════════════════════════════════════════════════════════
+   ESTADO GLOBAL
+══════════════════════════════════════════════════════════ */
+let usuarioLogado = null;
+let simuladoAtual = null;
+let ordemQuestoes = [];
+let respostas = {};
+let finalizado = false;
+
+/* ══════════════════════════════════════════════════════════
+   UTILITÁRIOS
+══════════════════════════════════════════════════════════ */
+function pad(n) { return String(n).padStart(2,'0'); }
+
+function embaralhar(arr) {
+  const novo = [...arr];
+  for (let i = novo.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [novo[i], novo[j]] = [novo[j], novo[i]];
+  }
+  return novo;
+}
+
+function lsKey(sufixo) {
+  return `pmma2026_${simuladoAtual?.id || 'x'}_${sufixo}`;
+}
+
+function salvarEstado() {
+  if (!simuladoAtual) return;
+  localStorage.setItem(lsKey('respostas'), JSON.stringify(respostas));
+  localStorage.setItem(lsKey('ordem'), JSON.stringify(ordemQuestoes));
+  localStorage.setItem(lsKey('finalizado'), JSON.stringify(finalizado));
+}
+
+function carregarEstado() {
+  try {
+    const r = localStorage.getItem(lsKey('respostas'));
+    const o = localStorage.getItem(lsKey('ordem'));
+    const f = localStorage.getItem(lsKey('finalizado'));
+    if (r) respostas = JSON.parse(r);
+    if (o) ordemQuestoes = JSON.parse(o);
+    if (f) finalizado = JSON.parse(f);
+  } catch(e) {}
+}
+
+function limparEstado() {
+  localStorage.removeItem(lsKey('respostas'));
+  localStorage.removeItem(lsKey('ordem'));
+  localStorage.removeItem(lsKey('finalizado'));
+}
+
+/* ══════════════════════════════════════════════════════════
+   LOGIN
+══════════════════════════════════════════════════════════ */
+document.getElementById('btn-login').addEventListener('click', fazerLogin);
+document.getElementById('input-pass').addEventListener('keydown', e => {
+  if (e.key === 'Enter') fazerLogin();
+});
+document.getElementById('input-user').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('input-pass').focus();
+});
+
+function fazerLogin() {
+  const user = document.getElementById('input-user').value.trim();
+  const pass = document.getElementById('input-pass').value.trim();
+  const erro = document.getElementById('login-error');
+
+  // credenciais demo
+  if (user === 'candidato' && pass === 'pmma2026') {
+    erro.classList.remove('show');
+    usuarioLogado = user;
+    document.getElementById('login-screen').style.display = 'none';
+    abrirDashboard();
+  } else {
+    erro.classList.add('show');
+    document.getElementById('input-pass').value = '';
+    document.getElementById('input-pass').focus();
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   DASHBOARD
+══════════════════════════════════════════════════════════ */
+function abrirDashboard() {
+  simuladoAtual = null;
+  document.getElementById('dash-username').textContent = usuarioLogado;
+  document.getElementById('dashboard-screen').style.display = 'flex';
+  document.getElementById('simulado-screen').style.display = 'none';
+  document.getElementById('result-screen').style.display = 'none';
+  document.getElementById('review-screen').style.display = 'none';
+  renderizarCards();
+}
+
+function renderizarCards() {
+  const grid = document.getElementById('simulados-grid');
+  grid.innerHTML = '';
+  SIMULADOS.forEach(sim => {
+    const card = document.createElement('div');
+    card.className = 'simulado-card';
+    card.innerHTML = `
+      <div class="card-banner ${sim.cor}">
+        <div class="card-num">Módulo ${SIMULADOS.indexOf(sim)+1} de 4</div>
+        <div class="card-title">${sim.titulo}</div>
+        <div class="card-subtitle">${sim.subtitulo}</div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <div class="card-meta-item">
+            <span class="meta-val">${sim.questoes}</span>
+            <span class="meta-lbl">Questões</span>
+          </div>
+          <div class="card-meta-item">
+            <span class="meta-val">${sim.tempo}</span>
+            <span class="meta-lbl">Estimado</span>
+          </div>
+          <div class="card-meta-item">
+            <span class="meta-val">C/E</span>
+            <span class="meta-lbl">Formato</span>
+          </div>
+        </div>
+        <div class="card-temas">
+          ${sim.temas.map(t => `<span class="tema-tag">${t}</span>`).join('')}
+        </div>
+        <div class="card-divider"></div>
+        <button class="btn-fazer ${sim.cor}" data-id="${sim.id}">
+          Fazer esse simulado →
+        </button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  grid.querySelectorAll('.btn-fazer').forEach(btn => {
+    btn.addEventListener('click', () => iniciarSimulado(btn.dataset.id));
+  });
+}
+
+document.getElementById('btn-logout').addEventListener('click', () => {
+  usuarioLogado = null;
+  simuladoAtual = null;
+  document.getElementById('dashboard-screen').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('input-user').value = '';
+  document.getElementById('input-pass').value = '';
+});
+
+/* ══════════════════════════════════════════════════════════
+   SIMULADO
+══════════════════════════════════════════════════════════ */
+function iniciarSimulado(id) {
+  simuladoAtual = SIMULADOS.find(s => s.id === id);
+  if (!simuladoAtual) return;
+
+  respostas = {};
+  ordemQuestoes = [];
+  finalizado = false;
+  carregarEstado();
+
+  if (!ordemQuestoes.length) {
+    ordemQuestoes = embaralhar(simuladoAtual.banco.map((_, i) => i));
+  }
+
+  document.getElementById('header-sim-title').textContent = simuladoAtual.titulo;
+  document.getElementById('dashboard-screen').style.display = 'none';
+  document.getElementById('simulado-screen').style.display = 'flex';
+  document.getElementById('result-screen').style.display = 'none';
+  document.getElementById('review-screen').style.display = 'none';
+  document.getElementById('modal-overlay').classList.add('hidden');
+
+  renderizarQuestoes();
+  renderizarNavegacao();
+  atualizarProgresso();
+
+  if (finalizado) exibirResultado();
+  window.scrollTo({top:0});
+}
+
+function renderizarQuestoes() {
+  const lista = document.getElementById('questions-list');
+  lista.innerHTML = '';
+  let disciplinaAtual = '';
+  let num = 0;
+
+  ordemQuestoes.forEach(idx => {
+    const q = simuladoAtual.banco[idx];
+    num++;
+
+    if (q.disciplina !== disciplinaAtual) {
+      disciplinaAtual = q.disciplina;
+      const sep = document.createElement('div');
+      sep.className = 'disciplina-sep';
+      sep.textContent = disciplinaAtual;
+      lista.appendChild(sep);
+    }
+
+    const resp = respostas[q.id] || null;
+    const card = document.createElement('div');
+    card.className = `question-card${resp ? ' respondida' : ''}`;
+    card.id = `qcard-${q.id}`;
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Questão ${pad(num)}</span>
+        <span class="q-disciplina">${q.disciplina}</span>
+      </div>
+      <p class="q-enunciado">${q.pergunta}</p>
+      <div class="q-options">
+        ${criarOpcao(q.id, 'Certo',  resp)}
+        ${criarOpcao(q.id, 'Errado', resp)}
+      </div>
+    `;
+    lista.appendChild(card);
+  });
+
+  document.querySelectorAll('.q-opt-label').forEach(label => {
+    label.addEventListener('click', () => {
+      if (finalizado) return;
+      const input = label.querySelector('input');
+      marcarResposta(parseInt(input.name.replace('q-',''), 10), input.value);
+    });
+  });
+}
+
+function criarOpcao(qid, valor, respSalva) {
+  const sel = respSalva === valor ? 'selected' : '';
+  const chk = respSalva === valor ? 'checked' : '';
+  return `
+    <label class="q-opt-label ${sel}">
+      <input type="radio" name="q-${qid}" value="${valor}" ${chk} />
+      <span class="radio-dot"></span>
+      ${valor.toUpperCase()}
+    </label>`;
+}
+
+function marcarResposta(qid, valor) {
+  respostas[qid] = valor;
+  salvarEstado();
+  const card = document.getElementById(`qcard-${qid}`);
+  if (card) {
+    card.querySelectorAll('.q-opt-label').forEach(lbl => {
+      const inp = lbl.querySelector('input');
+      if (inp.value === valor) { lbl.classList.add('selected'); inp.checked = true; }
+      else { lbl.classList.remove('selected'); inp.checked = false; }
+    });
+    card.classList.add('respondida');
+  }
+  const nb = document.querySelector(`.nav-btn[data-qid="${qid}"]`);
+  if (nb) nb.classList.add('respondida');
+  atualizarProgresso();
+}
+
+function atualizarProgresso() {
+  const total = simuladoAtual.banco.length;
+  const respondidas = Object.keys(respostas).length;
+  const pendentes = total - respondidas;
+  const pct = Math.round((respondidas / total) * 100);
+
+  document.getElementById('lbl-respondidas').innerHTML = `Respondidas: <strong>${respondidas}</strong>`;
+  document.getElementById('lbl-pendentes').innerHTML   = `Pendentes: <strong>${pendentes}</strong>`;
+  document.getElementById('lbl-total').innerHTML       = `Total: <strong>${total}</strong>`;
+  document.getElementById('lbl-pct').textContent       = `${pct}%`;
+  document.getElementById('progress-fill').style.width = `${pct}%`;
+  document.getElementById('as-respondidas').textContent = respondidas;
+  document.getElementById('as-pendentes').textContent   = pendentes;
+
+  const msg = pendentes > 0 ? `Faltam <strong>${pendentes}</strong> questão(ões).` : '';
+  document.getElementById('pending-msg-aside').innerHTML  = msg;
+  document.getElementById('pending-msg-bottom').innerHTML = msg;
+
+  const hab = pendentes === 0;
+  ['btn-finish-aside','btn-finish-bottom'].forEach(id => {
+    const btn = document.getElementById(id);
+    if (btn) btn.disabled = !hab;
+  });
+}
+
+function renderizarNavegacao() {
+  const grid = document.getElementById('nav-grid');
+  grid.innerHTML = '';
+  ordemQuestoes.forEach((idx, pos) => {
+    const q = simuladoAtual.banco[idx];
+    const btn = document.createElement('button');
+    btn.className = `nav-btn${respostas[q.id] ? ' respondida' : ''}`;
+    btn.textContent = pad(pos + 1);
+    btn.setAttribute('data-qid', q.id);
+    btn.addEventListener('click', () => {
+      document.getElementById(`qcard-${q.id}`)?.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+    grid.appendChild(btn);
+  });
+}
+
+/* Modal */
+function abrirModal() { document.getElementById('modal-overlay').classList.remove('hidden'); }
+function fecharModal() { document.getElementById('modal-overlay').classList.add('hidden'); }
+
+function corrigir() {
+  finalizado = true;
+  salvarEstado();
+  fecharModal();
+  exibirResultado();
+}
+
+function calcularPontuacao() {
+  let acertos = 0, erros = 0, branco = 0;
+  simuladoAtual.banco.forEach(q => {
+    const resp = respostas[q.id];
+    if (!resp) branco++;
+    else if (resp === q.correta) acertos++;
+    else erros++;
+  });
+  return { acertos, erros, branco, nota: acertos - erros, aproveitamento: Math.round((acertos / simuladoAtual.banco.length) * 100) };
+}
+
+function exibirResultado() {
+  const total = simuladoAtual.banco.length;
+  const { acertos, erros, branco, nota, aproveitamento } = calcularPontuacao();
+
+  document.getElementById('res-simulado-nome').textContent = `Módulo: ${simuladoAtual.titulo}`;
+  document.getElementById('res-total').textContent     = total;
+  document.getElementById('res-acertos').textContent   = acertos;
+  document.getElementById('res-erros').textContent     = erros;
+  document.getElementById('res-branco').textContent    = branco;
+  document.getElementById('res-nota').textContent      = nota;
+  document.getElementById('res-aproveit').textContent  = `${aproveitamento}%`;
+
+  setTimeout(() => {
+    const pa = Math.round((acertos/total)*100);
+    const pe = Math.round((erros/total)*100);
+    const pb = Math.round((branco/total)*100);
+    document.getElementById('chart-acertos').style.width = `${pa}%`;
+    document.getElementById('chart-erros').style.width   = `${pe}%`;
+    document.getElementById('chart-branco').style.width  = `${pb}%`;
+    document.getElementById('chart-acertos-pct').textContent = `${pa}%`;
+    document.getElementById('chart-erros-pct').textContent   = `${pe}%`;
+    document.getElementById('chart-branco-pct').textContent  = `${pb}%`;
+  }, 100);
+
+  document.getElementById('result-screen').style.display = 'block';
+  document.getElementById('simulado-screen').style.display = 'none';
+  window.scrollTo({top:0});
+}
+
+function exibirRevisao() {
+  const lista = document.getElementById('review-list');
+  lista.innerHTML = '';
+  let disciplinaAtual = '';
+  let num = 0;
+
+  ordemQuestoes.forEach(idx => {
+    const q = simuladoAtual.banco[idx];
+    const resp = respostas[q.id] || null;
+    num++;
+
+    if (q.disciplina !== disciplinaAtual) {
+      disciplinaAtual = q.disciplina;
+      const sep = document.createElement('div');
+      sep.className = 'disciplina-sep';
+      sep.textContent = disciplinaAtual;
+      lista.appendChild(sep);
+    }
+
+    let tipo, badgeTxt;
+    if (!resp) { tipo = 'branco-card'; badgeTxt = 'Em Branco'; }
+    else if (resp === q.correta) { tipo = 'acerto'; badgeTxt = 'Acerto'; }
+    else { tipo = 'erro'; badgeTxt = 'Erro'; }
+
+    const card = document.createElement('div');
+    card.className = `review-card ${tipo}`;
+    card.innerHTML = `
+      <div class="review-card-header">
+        <span class="q-num">Questão ${pad(num)}</span>
+        <span class="review-badge ${tipo}">${badgeTxt}</span>
+      </div>
+      <p class="review-enunciado">${q.pergunta}</p>
+      <div class="review-respostas">
+        <span class="review-resp">
+          <span class="rv-lbl">Sua resposta:</span>
+          <span class="rv-val ${resp === q.correta ? 'acerto' : (resp ? 'erro' : 'branco-card')}">
+            ${resp ? resp.toUpperCase() : 'NÃO RESPONDIDA'}
+          </span>
+        </span>
+        <span class="review-resp">
+          <span class="rv-lbl">Gabarito:</span>
+          <span class="rv-val gabarito">${q.correta.toUpperCase()}</span>
+        </span>
+      </div>`;
+    lista.appendChild(card);
+  });
+
+  document.getElementById('review-screen').style.display = 'block';
+  document.getElementById('result-screen').style.display = 'none';
+  window.scrollTo({top:0});
+}
+
+function reiniciar() {
+  finalizado = false;
+  respostas = {};
+  ordemQuestoes = embaralhar(simuladoAtual.banco.map((_, i) => i));
+  limparEstado();
+  document.getElementById('result-screen').style.display = 'none';
+  document.getElementById('review-screen').style.display = 'none';
+  document.getElementById('simulado-screen').style.display = 'flex';
+  renderizarQuestoes();
+  renderizarNavegacao();
+  atualizarProgresso();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ══════════════════════════════════════════════════════════
+   EVENTOS
+══════════════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+  ['btn-finish-aside','btn-finish-bottom'].forEach(id => {
+    document.getElementById(id)?.addEventListener('click', abrirModal);
+  });
+  document.getElementById('btn-modal-cancel').addEventListener('click', fecharModal);
+  document.getElementById('btn-modal-confirm').addEventListener('click', corrigir);
+  document.getElementById('modal-overlay').addEventListener('click', e => {
+    if (e.target === e.currentTarget) fecharModal();
+  });
+  document.getElementById('btn-review').addEventListener('click', exibirRevisao);
+  document.getElementById('btn-restart').addEventListener('click', reiniciar);
+  document.getElementById('btn-to-dashboard').addEventListener('click', abrirDashboard);
+  document.getElementById('btn-back-result').addEventListener('click', () => {
+    document.getElementById('review-screen').style.display = 'none';
+    document.getElementById('result-screen').style.display = 'block';
+    window.scrollTo({top:0});
+  });
+  document.getElementById('btn-restart-review').addEventListener('click', reiniciar);
+  document.getElementById('btn-review-to-dash').addEventListener('click', abrirDashboard);
+  document.getElementById('btn-back-dash').addEventListener('click', () => {
+    abrirDashboard();
+  });
+});
+</script>
+</body>
+</html>
+
+
+
+
